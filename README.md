@@ -1,16 +1,18 @@
 # 🛡️ MigrationPilot
 
-> **Production-grade PostgreSQL Migration Safety Analyzer & Zero-Downtime Linting Engine**
+> **PostgreSQL Migration Safety Analyzer & SQL Linting Engine**
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-14%20passing-emerald.svg)](packages/analyzer/tests/analyzer.test.ts)
+[![CI](https://github.com/0xyz-exe/migrationpilot/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/0xyz-exe/migrationpilot/actions/workflows/ci.yml)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-12%20--%2017-336791.svg)](https://www.postgresql.org)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D20-green.svg)](package.json)
 [![Code Scanning](https://img.shields.io/badge/SARIF-GitHub%20Ready-purple.svg)](.github/workflows/migration-safety.yml)
 
-MigrationPilot helps backend developers, platform engineers, and DBAs catch dangerous PostgreSQL schema migrations **before** they reach production. It statically parses PostgreSQL DDL into structured ASTs, detects table locks, rewrites, and blocking constraints, explains the underlying engine risk, and generates safe, copyable zero-downtime SQL alternatives.
+MigrationPilot helps backend developers, platform engineers, and DBAs catch dangerous PostgreSQL schema migrations **before** they reach production. It statically parses PostgreSQL DDL into structured ASTs, detects table locks, rewrites, and blocking constraints, explains the underlying engine risk, and suggests alternative SQL for review. Static analysis does not guarantee zero downtime; see [limitations](docs/limitations.md).
 
 ---
+
+Project verification and limitations: [Engineering status](docs/ENGINEERING-STATUS.md) · [Security policy](SECURITY.md).
 
 ## 📸 Platform Screenshots
 
@@ -69,7 +71,7 @@ MigrationPilot helps backend developers, platform engineers, and DBAs catch dang
   - **Group I (Reversibility):** Irreversible operations lacking backward-compatible rollbacks.
   - **Group J (Large Tables):** Risk amplification for tables with >100,000 rows or large disk footprints.
 - **Explainable 0–100 Risk Scoring:** Transparent formula evaluating Availability, Data Loss, Lock Contention, and Compatibility dimensions.
-- **Actionable Remediation Engine:** Every warning provides ready-to-run zero-downtime replacement SQL (e.g. `NOT VALID` followed by asynchronous `VALIDATE CONSTRAINT`).
+- **Actionable Remediation Engine:** Warnings can suggest alternative SQL for review (e.g. `NOT VALID` followed by asynchronous `VALIDATE CONSTRAINT`).
 - **CLI & CI/CD Tooling:** Deterministic terminal output, SARIF v2.1.0 generation for GitHub Code Scanning, and configurable failure thresholds (`--fail-on high`).
 - **Local-First & Offline:** 100% offline static analysis. No external LLMs, no third-party APIs, and zero live database execution.
 - **Built-in Persistence:** Uses Node 26's native `node:sqlite` for fast local analysis history without extra database setup.
