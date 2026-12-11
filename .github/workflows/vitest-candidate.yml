@@ -1,0 +1,34 @@
+name: Vitest security candidate
+on:
+  push:
+    branches: [ci/vitest-security-candidate]
+permissions:
+  contents: read
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.15.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: pnpm -r up vitest@^4
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm test
+      - run: pnpm --filter @migrationpilot/web build
+      - run: pnpm audit --audit-level high
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: vitest-candidate
+          path: |
+            package.json
+            packages/analyzer/package.json
+            pnpm-lock.yaml
+          if-no-files-found: error
