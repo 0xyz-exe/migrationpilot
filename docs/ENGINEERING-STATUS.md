@@ -21,3 +21,7 @@ Reviewed baseline: [`79dd5e1507ffa1f4307ff28954f81c419e6bfd03`](https://github.c
 ## Remaining verification
 
 Static analysis cannot guarantee zero downtime or safe deployment. Test suggested SQL against representative data and PostgreSQL versions, and see documented limitations.
+
+## Phase 3 verification (2026-12-11)
+
+The frozen-lockfile build/test job passed in [CI #48807159884](https://github.com/0xyz-exe/migrationpilot/actions/runs/48807159884), while pnpm audit reported two critical Tinypool advisories in the test dependency chain. [Candidate #48807585156](https://github.com/0xyz-exe/migrationpilot/actions/runs/48807585156) passed with Vitest 4.1.12, removed Tinypool from the lockfile, passed build and test, and passed the high/critical audit gate. This is a development toolchain upgrade; production app features are unchanged. Check the new main CI before claiming current verification.
